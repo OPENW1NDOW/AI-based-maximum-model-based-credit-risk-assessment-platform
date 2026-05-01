@@ -1,0 +1,110 @@
+# 模型配置
+model:
+  # 违约预测模型
+  default_prediction:
+    primary_algorithm: "lightgbm"
+    fallback_algorithm: "xgboost"
+    lightgbm_params:
+      n_estimators: 300
+      max_depth: 7
+      learning_rate: 0.03
+      num_leaves: 31
+      random_state: 42
+    xgboost_params:
+      n_estimators: 300
+      max_depth: 6
+      learning_rate: 0.03
+      random_state: 42
+
+  # 评分卡模型
+  scorecard:
+    algorithm: "logistic_regression"
+    params:
+      penalty: "l2"
+      C: 1.0
+      solver: "liblinear"
+      random_state: 42
+    base_score: 600
+    pdo: 50
+    base_odds: 50
+
+# 数据配置
+data:
+  source: "credit_risk_dataset.csv"
+  total_samples: 32581
+  default_rate: 0.22
+  train_test_split: 0.2
+  random_state: 42
+  smote:
+    enabled: true
+    random_state: 42
+  calibration:
+    method: "platt_scaling"
+    temperature_range: [0.5, 4.0]
+    temperature_step: 0.1
+
+# LLM 配置
+llm:
+  provider: "dashscope"
+  model: "qwen3.6-flash"
+  temperature: 0.7
+  max_tokens: 1500
+
+  prompts:
+    risk_analysis: |
+      你是一位资深的银行信贷风险分析专家，请根据以下信息提供专业的风险评估报告。
+
+      申请人基本信息：
+      - 年龄、年收入、房产状况、工作年限、信用历史年限
+      - 历史违约记录
+
+      贷款申请信息：
+      - 贷款金额、贷款目的、信用等级(A-G)、利率、贷款占收入比
+
+      模型评估结果：
+      - 违约概率、风险等级、信用评分(300-850)、模型AUC
+
+      请提供结构化的风险分析报告，包括：
+      1. 综合风险评估
+      2. 关键风险因素（3-5个）
+      3. 优势分析
+      4. 审批建议
+      5. 风险缓解措施
+
+      控制在500字以内，专业但易懂。
+
+# API 配置
+api:
+  title: "银行信贷风险评估平台 API"
+  version: "2.0.0"
+  description: "基于LightGBM + WOE评分卡的智能信贷风险评估系统"
+
+  rate_limit:
+    requests_per_minute: 60
+
+  timeout: 30
+
+# 可视化配置
+visualization:
+  charts:
+    - name: "risk_distribution"
+      type: "pie"
+      title: "风险等级分布"
+    - name: "feature_importance"
+      type: "bar"
+      title: "特征重要性排名"
+    - name: "roc_curve"
+      type: "line"
+      title: "ROC曲线"
+    - name: "confusion_matrix"
+      type: "heatmap"
+      title: "混淆矩阵"
+    - name: "score_distribution"
+      type: "histogram"
+      title: "信用评分分布"
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"

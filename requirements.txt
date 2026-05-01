@@ -1,0 +1,49 @@
+﻿# 核心数据科学库
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.16.3
+
+# 机器学习模型
+xgboost==3.1.2
+lightgbm==4.6.0
+imbalanced-learn==0.14.0
+
+# 数据可视化
+matplotlib==3.10.7
+seaborn==0.12.2
+plotly==5.15.0
+
+# 后端框架
+fastapi==0.123.5
+uvicorn==0.38.0
+pydantic==2.12.5
+python-multipart==0.0.6
+
+# HTTP 客户端
+httpx==0.28.1
+requests==2.32.5
+
+# 通义千问 SDK
+dashscope==1.25.2
+
+# 数据处理
+joblib==1.5.2
+
+# Jupyter 和分析
+jupyter==1.0.0
+notebook==7.0.0
+ipywidgets==8.0.7
+
+# 配置管理
+python-dotenv==1.2.1
+pyyaml==6.0.1
+
+# CORS 支持
+fastapi-cors==0.0.6
+
+# 日志
+loguru==0.7.0
+
+# 统计和评估
+statsmodels==0.14.5
